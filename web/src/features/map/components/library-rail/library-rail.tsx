@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { BankNote02, Bookmark, Clock, Menu01 } from "@untitledui/icons";
+import type { LibrarySection } from "@/features/map/types/layout";
 import type { AccountData, SubmissionItem } from "@/lib/account";
 import type { OperatorCode } from "@/lib/operators";
 import { clearRecentSearches, type RecentSearch } from "@/lib/recent-searches";
@@ -9,7 +10,6 @@ import { cx } from "@/utils/cx";
 import { RouteChip } from "@/components/route-chip";
 import { SearchLg } from "@untitledui/icons";
 
-export type LibrarySection = "saved" | "recent" | "submissions";
 
 const STATUS_LABEL: Record<SubmissionItem["status"], string> = {
   PENDING: "Pending",

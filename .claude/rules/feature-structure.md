@@ -15,6 +15,7 @@ src/
     hooks/                # feature hooks (use-*.ts)
     stores/               # Zustand stores owned by the feature (*-store.ts)
     lib/                  # pure feature logic (no React), unit-tested
+    schemas/              # Zod form schemas used by the feature's react-hook-form forms
     types/                # types used only inside the feature
   components/             # shared UI used by 2+ features: foundations/, base/, application/, map-kit/, route-chip/
   hooks/ stores/ lib/ utils/ types/   # shared, feature-agnostic code

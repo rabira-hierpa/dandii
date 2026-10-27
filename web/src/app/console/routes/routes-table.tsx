@@ -7,9 +7,9 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Edit03, Plus } from "@untitledui/icons";
 import { bulkAssignRoutes, createRoute, deleteRoutes, updateRoute } from "@/actions/routes";
-import { RouteChip } from "@/components/console/route-chip";
+import { RouteChip } from "@/components/route-chip";
 import type { OperatorCode } from "@/lib/operators";
-import { useConsoleFilters } from "@/stores/console-filters-store";
+import { useConsoleFilters } from "@/features/console/stores/console-filters-store";
 import { cx } from "@/utils/cx";
 import { AssignSelect } from "./assign-select";
 

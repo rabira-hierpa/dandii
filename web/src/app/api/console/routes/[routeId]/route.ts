@@ -9,7 +9,7 @@ import type {
   RouteTripRow,
   ShapeOverrideSummary,
   ShapeWaypoint,
-} from "@/types/console";
+} from "@/features/console/types/console";
 
 /**
  * Everything the console route editor needs for one route: effective values,

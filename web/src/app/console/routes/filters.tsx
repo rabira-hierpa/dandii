@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SearchLg } from "@untitledui/icons";
 import { Input } from "@/components/base/input/input";
 import { OPERATOR_META, type OperatorCode } from "@/lib/operators";
-import { useConsoleFilters } from "@/stores/console-filters-store";
+import { useConsoleFilters } from "@/features/console/stores/console-filters-store";
 import { cx } from "@/utils/cx";
 
 const CHIPS: { value: string; label: string }[] = [

@@ -12,7 +12,7 @@
  * Michael: WALK 5,488m over pedestrian ways, CAR 4,758m on real roads. Drawing a
  * bus route with the walk profile would send it through pedestrian squares.
  */
-import { decodePolyline } from "@/components/map/polyline";
+import { decodePolyline } from "@/lib/polyline";
 
 const OTP_URL = process.env.OTP_URL ?? "http://localhost:8080";
 

@@ -20,7 +20,7 @@
  */
 import length from "@turf/length";
 import { lineString } from "@turf/helpers";
-import { decodePolyline } from "@/components/map/polyline";
+import { decodePolyline } from "@/lib/polyline";
 import {
   CLOSURE_SNAP_TOLERANCE_M,
   isPairBlocked,
@@ -31,7 +31,7 @@ import {
 import type {
   DirectionsAnchor,
   DirectRoute,
-} from "@/components/map/types";
+} from "@/types/map";
 import { OPERATOR_META, type OperatorCode } from "@/lib/operators";
 import { prisma } from "@/lib/prisma";
 

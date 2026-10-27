@@ -4,7 +4,7 @@ import {
   FareChart,
   HeadwayChart,
   OperatorRoutesChart,
-} from "@/components/console/charts";
+} from "@/features/console/components/charts";
 import { computeNetworkAnalytics } from "@/lib/analytics";
 import { CONSOLE_ROLES } from "@/lib/permissions";
 import { notFound } from "next/navigation";

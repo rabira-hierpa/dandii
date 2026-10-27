@@ -4,9 +4,9 @@ import {
   FareChart,
   HeadwayChart,
   OperatorRoutesChart,
-} from "@/components/console/charts";
+} from "@/features/console/components/charts";
 import { getTranslations } from "next-intl/server";
-import { ConsolePageHeader } from "@/components/console/page-header";
+import { ConsolePageHeader } from "@/features/console/components/page-header";
 import { computeNetworkAnalytics } from "@/lib/analytics";
 import { CONSOLE_ROLES } from "@/lib/permissions";
 import { notFound } from "next/navigation";

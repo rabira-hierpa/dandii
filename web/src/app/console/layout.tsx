@@ -1,5 +1,5 @@
-import { ConsoleMobileNav } from "@/components/console/mobile-nav";
-import { ConsoleSidebar } from "@/components/console/sidebar";
+import { ConsoleMobileNav } from "@/features/console/components/mobile-nav";
+import { ConsoleSidebar } from "@/features/console/components/sidebar";
 import { CONSOLE_ROLES, SETTINGS_ROLES } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { requireConsoleScope } from "@/lib/session";

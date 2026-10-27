@@ -1,6 +1,6 @@
-import { NetworkMap, type NetworkRoute } from "@/components/console/network-map";
+import { NetworkMap, type NetworkRoute } from "@/features/console/components/network-map";
 import { getTranslations } from "next-intl/server";
-import { ConsolePageHeader } from "@/components/console/page-header";
+import { ConsolePageHeader } from "@/features/console/components/page-header";
 import type { ClosureReasonValue, OperatorCode } from "@/lib/operators";
 import { CONSOLE_ROLES } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";

@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { ConsolePageHeader } from "@/components/console/page-header";
+import { ConsolePageHeader } from "@/features/console/components/page-header";
 import { OPERATOR_META, type OperatorCode } from "@/lib/operators";
 import { CONSOLE_ROLES } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";

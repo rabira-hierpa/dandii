@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { assignRoute } from "@/actions/assignments";
-import { useConsoleFilters } from "@/stores/console-filters-store";
+import { useConsoleFilters } from "@/features/console/stores/console-filters-store";
 
 interface AssignSelectProps {
   routeId: string;

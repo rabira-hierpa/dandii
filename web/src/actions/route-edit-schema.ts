@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { OPERATOR_CODES } from "@/lib/operators";
 
-/** GTFS route_type values we accept (see ROUTE_TYPES in @/types/console). */
+/** GTFS route_type values we accept (see ROUTE_TYPES in @/features/console/types/console). */
 const ROUTE_TYPE_VALUES: number[] = [0, 1, 2, 3, 4, 5, 7, 11];
 
 /** GTFS continuous_pickup / continuous_drop_off. */

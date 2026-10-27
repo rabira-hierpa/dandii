@@ -19,7 +19,8 @@ export function useRouteDetail(selectedRouteId: string | null): RouteDetail | nu
     const controller = new AbortController();
     void fetchJson<RouteDetail>(`/api/routes/${selectedRouteId}`, controller.signal).then(
       (detail) => {
-        if (detail) setLoaded({ routeId: selectedRouteId, detail });
+        // A response that arrives after the selection moved on must not overwrite the current one.
+        if (detail && !controller.signal.aborted) setLoaded({ routeId: selectedRouteId, detail });
       },
     );
     return () => controller.abort();

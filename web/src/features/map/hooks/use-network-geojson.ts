@@ -9,7 +9,7 @@ export function useNetworkGeojson(): GeoJSON.FeatureCollection | null {
     const controller = new AbortController();
     void fetchJson<GeoJSON.FeatureCollection>("/api/geo/routes", controller.signal).then(
       (data) => {
-        if (data) setGeojson(data);
+        if (data && !controller.signal.aborted) setGeojson(data);
       },
     );
     return () => controller.abort();

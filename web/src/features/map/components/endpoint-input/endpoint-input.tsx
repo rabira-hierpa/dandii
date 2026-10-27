@@ -41,7 +41,7 @@ export function EndpointInput({ placeholder, value, onSelect, dotClass }: Readon
         `/api/search?q=${encodeURIComponent(query)}`,
         controller.signal,
       );
-      if (!data) return;
+      if (!data || controller.signal.aborted) return;
       const stops = data.stops ?? [];
       for (const stop of stops) stopsById.current.set(stop.id, stop);
       setFetched(stops.map((stop) => ({ id: stop.id, label: localizedStopName(stop, locale) })));

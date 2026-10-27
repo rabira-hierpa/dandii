@@ -25,7 +25,7 @@ export function useSearchResults(): SearchResults {
       const params = new URLSearchParams({ q: query });
       if (operatorFilter.length > 0) params.set("operators", operatorFilter.join(","));
       const data = await fetchJson<SearchResults>(`/api/search?${params}`, controller.signal);
-      if (!data) return;
+      if (!data || controller.signal.aborted) return;
       setFetched(data);
       ga.search(query);
     }, SEARCH_DEBOUNCE_MS);

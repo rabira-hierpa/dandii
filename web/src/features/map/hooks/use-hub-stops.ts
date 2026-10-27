@@ -11,7 +11,7 @@ export function useHubStops(): StopSearchResult[] {
     const controller = new AbortController();
     void fetchJson<GeoJSON.FeatureCollection>("/api/geo/hub-stops", controller.signal).then(
       (data) => {
-        if (data) setHubStops(hubStopsFromFeatures(data));
+        if (data && !controller.signal.aborted) setHubStops(hubStopsFromFeatures(data));
       },
     );
     return () => controller.abort();

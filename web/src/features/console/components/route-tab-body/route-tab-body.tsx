@@ -1,7 +1,7 @@
 "use client";
 
 import { RouteDetailsTab } from "@/features/console/components/route-details-tab";
-import type { NetworkRoute } from "@/features/console/components/network-map";
+import type { NetworkRoute } from "@/features/console/types/network";
 import { RouteServiceTab } from "@/features/console/components/route-service-tab";
 import { RouteShapesTab } from "@/features/console/components/route-shapes-tab";
 import { RouteStopsTab } from "@/features/console/components/route-stops-tab";

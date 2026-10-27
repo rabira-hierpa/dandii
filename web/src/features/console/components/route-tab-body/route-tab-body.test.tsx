@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import { useRouteEditorStore } from "@/features/console/stores/route-editor-store";
-import type { NetworkRoute } from "@/features/console/components/network-map";
+import type { NetworkRoute } from "@/features/console/types/network";
 import type { RouteEditorDetail } from "@/features/console/types/console";
 
 /**

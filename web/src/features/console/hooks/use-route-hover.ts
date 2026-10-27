@@ -5,7 +5,7 @@ import type { MapLayerMouseEvent, MapRef } from "react-map-gl/maplibre";
 import type { FilterSpecification } from "maplibre-gl";
 import { applyRouteHoverTransitions } from "@/components/map-kit/map-style";
 import type { StopSearchResult } from "@/types/map";
-import type { NetworkRoute } from "@/features/console/components/network-map";
+import type { NetworkRoute } from "@/features/console/types/network";
 
 /**
  * Hover preview for the console map: highlight the line under the cursor and

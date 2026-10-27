@@ -1,4 +1,5 @@
-import { NetworkMap, type NetworkRoute } from "@/features/console/components/network-map";
+import { NetworkMap } from "@/features/console/components/network-map";
+import type { NetworkRoute } from "@/features/console/types/network";
 import { getTranslations } from "next-intl/server";
 import { ConsolePageHeader } from "@/features/console/components/page-header";
 import type { ClosureReasonValue, OperatorCode } from "@/lib/operators";

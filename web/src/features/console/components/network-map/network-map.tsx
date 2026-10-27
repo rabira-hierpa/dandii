@@ -26,8 +26,21 @@ import { useRouteEditorStore } from "@/features/console/stores/route-editor-stor
 import { useShapeDrawStore } from "@/features/console/stores/shape-draw-store";
 import { useStopPlacementStore } from "@/features/console/stores/stop-placement-store";
 import type { RouteEditorDetail } from "@/features/console/types/console";
+import type { NetworkRoute } from "@/features/console/types/network";
+import {
+  countClosures,
+  statusLabel,
+  statusStyle,
+} from "@/features/console/lib/route-status";
+import { panelRoutesFor } from "@/features/console/lib/route-panel";
+import {
+  CLOSED_ROUTE_OPACITY,
+  OPEN_ROUTE_OPACITY,
+  fadeHiddenOperators,
+  isOperatorShown,
+  visibleOperatorCodes,
+} from "@/features/console/lib/route-opacity";
 import { RouteChip } from "@/components/route-chip";
-import type { ClosureKind } from "@/lib/closures";
 import { LayersPanel } from "@/components/map-kit/layers-panel";
 import {
   ADDIS_CENTER,
@@ -42,47 +55,12 @@ import type { StopSearchResult } from "@/types/map";
 import { ga } from "@/lib/gtag";
 import {
   CLOSED_ROUTE_COLOR,
-  OPERATOR_CODES,
   OPERATOR_META,
-  type ClosureReasonValue,
   type OperatorCode,
 } from "@/lib/operators";
 import { useMapStore } from "@/stores/map-store";
 import { cx } from "@/utils/cx";
 import { LayersThree01 } from "@untitledui/icons";
-
-export interface NetworkRoute {
-  id: string;
-  shortName: string;
-  longName: string;
-  operatorCode: OperatorCode | null;
-  closure: {
-    id: string;
-    reason: ClosureReasonValue;
-    note: string | null;
-    endsAt: string;
-    kind: ClosureKind;
-    fromStopId: string | null;
-    toStopId: string | null;
-  } | null;
-}
-
-function statusLabel(closure: NetworkRoute["closure"]): string {
-  if (!closure) return "Open";
-  if (closure.kind === "WHOLE_ROUTE") return "Closed";
-  return "Partially closed";
-}
-
-function statusStyle(closure: NetworkRoute["closure"]): {
-  background: string;
-  color: string;
-} {
-  if (!closure) return { background: "#DCFCE7", color: "#166534" };
-  if (closure.kind === "WHOLE_ROUTE") {
-    return { background: "#FEE2E2", color: "#991B1B" };
-  }
-  return { background: "#FFEDD5", color: "#9A3412" };
-}
 
 interface NetworkMapProps {
   routes: NetworkRoute[];
@@ -145,7 +123,7 @@ export function NetworkMap({ routes, isMaintainer }: NetworkMapProps) {
   );
 
   const isOperatorVisible = useCallback(
-    (code: OperatorCode | null) => !code || !hiddenOperators.includes(code),
+    (code: OperatorCode | null) => isOperatorShown(hiddenOperators, code),
     [hiddenOperators],
   );
 
@@ -217,13 +195,7 @@ export function NetworkMap({ routes, isMaintainer }: NetworkMapProps) {
   }, []);
 
   const selected = selectedRouteId ? routeById.get(selectedRouteId) : null;
-  const closedRoutes = routes.filter((r) => r.closure);
-  const fullyClosed = closedRoutes.filter(
-    (r) => r.closure?.kind === "WHOLE_ROUTE",
-  );
-  const partialClosed = closedRoutes.filter(
-    (r) => r.closure?.kind !== "WHOLE_ROUTE",
-  );
+  const counts = countClosures(routes);
 
   /**
    * Leaving a route abandons any drawing on it. `resetForRoute` already wipes
@@ -306,55 +278,23 @@ export function NetworkMap({ routes, isMaintainer }: NetworkMapProps) {
     });
   }, [focusedStop]);
 
-  const panelRoutes = useMemo(() => {
-    const q = panelSearch.trim().toLowerCase();
-    const visible = routes.filter((r) => isOperatorVisible(r.operatorCode));
-    const source = q
-      ? visible.filter(
-          (r) =>
-            r.shortName.toLowerCase().includes(q) ||
-            r.longName.toLowerCase().includes(q),
-        )
-      : visible.filter((r) => r.closure);
-    return source.slice(0, 30);
-  }, [panelSearch, routes, isOperatorVisible]);
+  const panelRoutes = useMemo(
+    () => panelRoutesFor(routes, panelSearch, isOperatorVisible),
+    [panelSearch, routes, isOperatorVisible],
+  );
 
   const visibleCodes = useMemo(
-    () => [
-      ...OPERATOR_CODES.filter((code) => !hiddenOperators.includes(code)),
-      "UNKNOWN",
-    ],
+    () => visibleOperatorCodes(hiddenOperators),
     [hiddenOperators],
   );
 
   /** Fade hidden agencies (same behavior as the public map). */
   const routeOpacity = useMemo(
-    () =>
-      [
-        "case",
-        [
-          "in",
-          ["coalesce", ["get", "operatorCode"], "UNKNOWN"],
-          ["literal", visibleCodes],
-        ],
-        0.75,
-        0,
-      ] as unknown as number,
+    () => fadeHiddenOperators(visibleCodes, OPEN_ROUTE_OPACITY),
     [visibleCodes],
   );
-
   const closedRouteOpacity = useMemo(
-    () =>
-      [
-        "case",
-        [
-          "in",
-          ["coalesce", ["get", "operatorCode"], "UNKNOWN"],
-          ["literal", visibleCodes],
-        ],
-        0.9,
-        0,
-      ] as unknown as number,
+    () => fadeHiddenOperators(visibleCodes, CLOSED_ROUTE_OPACITY),
     [visibleCodes],
   );
 
@@ -557,8 +497,8 @@ export function NetworkMap({ routes, isMaintainer }: NetworkMapProps) {
             Closed
           </span>
           <span className="ml-auto text-xs text-[#5C6B5E]">
-            {routes.length - closedRoutes.length} open · {fullyClosed.length}{" "}
-            closed · {partialClosed.length} partial
+            {counts.open} open · {counts.closed} closed · {counts.partial}{" "}
+            partial
           </span>
         </div>
 

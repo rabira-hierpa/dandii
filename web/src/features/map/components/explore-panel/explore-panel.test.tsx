@@ -14,7 +14,7 @@ vi.mock("@/features/map/components/agency-filter", () => ({ AgencyFilter: () => 
 vi.mock("@/features/map/components/search-results", () => ({ SearchResults: () => <div>results</div> }));
 vi.mock("@/features/map/components/detail-section", () => ({ DetailSection: () => <div>detail</div> }));
 vi.mock("@/features/map/components/operator-legend", () => ({ OperatorLegend: () => <div>legend</div> }));
-vi.mock("@/features/map/components/library-rail", () => ({
+vi.mock("@/features/map/components/library-panel", () => ({
   LibraryPanel: (p: { section: string }) => <div>library:{p.section}</div>,
 }));
 

@@ -2,7 +2,7 @@
 
 import { DirectionsPanel } from "@/features/map/components/directions-panel";
 import { ExplorePanel } from "@/features/map/components/explore-panel";
-import { LibraryIconRail } from "@/features/map/components/library-rail";
+import { LibraryIconRail } from "@/features/map/components/library-icon-rail";
 import { PanelHeader } from "@/features/map/components/panel-header";
 import { useMapView } from "@/features/map/context/map-view-context";
 import { useExploreStore } from "@/features/map/stores/explore-store";

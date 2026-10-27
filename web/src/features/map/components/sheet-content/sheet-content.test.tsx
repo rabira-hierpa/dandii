@@ -10,7 +10,7 @@ import type { AccountData } from "@/lib/account";
 vi.mock("@/features/map/components/panel-header", () => ({ PanelHeader: () => <div>header</div> }));
 vi.mock("@/features/map/components/explore-panel", () => ({ ExplorePanel: () => <div>explore</div> }));
 vi.mock("@/features/map/components/directions-panel", () => ({ DirectionsPanel: () => <div>directions</div> }));
-vi.mock("@/features/map/components/library-rail", () => ({
+vi.mock("@/features/map/components/library-icon-rail", () => ({
   LibraryIconRail: (p: { unseenCount: number; signedIn: boolean }) => (
     <div>rail:{p.unseenCount}:{String(p.signedIn)}</div>
   ),

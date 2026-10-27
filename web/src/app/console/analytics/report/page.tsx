@@ -1,10 +1,8 @@
 import Link from "next/link";
-import {
-  ClosuresChart,
-  FareChart,
-  HeadwayChart,
-  OperatorRoutesChart,
-} from "@/features/console/components/charts";
+import { ClosuresChart } from "@/features/console/components/closures-chart";
+import { FareChart } from "@/features/console/components/fare-chart";
+import { HeadwayChart } from "@/features/console/components/headway-chart";
+import { OperatorRoutesChart } from "@/features/console/components/operator-routes-chart";
 import { computeNetworkAnalytics } from "@/lib/analytics";
 import { CONSOLE_ROLES } from "@/lib/permissions";
 import { notFound } from "next/navigation";

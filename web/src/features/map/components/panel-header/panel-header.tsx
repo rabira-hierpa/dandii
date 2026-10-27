@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { DandiiLogo } from "@/components/foundations/logo/dandii-logo";
-import { LibraryMenuButton } from "@/features/map/components/library-rail";
+import { LibraryMenuButton } from "@/features/map/components/library-menu-button";
 import { useMapView } from "@/features/map/context/map-view-context";
 import { useExploreStore } from "@/features/map/stores/explore-store";
 import { useLibraryStore } from "@/features/map/stores/library-store";

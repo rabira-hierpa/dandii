@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { AgencyFilter } from "@/features/map/components/agency-filter";
 import { DetailSection } from "@/features/map/components/detail-section";
-import { LibraryPanel } from "@/features/map/components/library-rail";
+import { LibraryPanel } from "@/features/map/components/library-panel";
 import { OperatorLegend } from "@/features/map/components/operator-legend";
 import { SearchField } from "@/features/map/components/search-field";
 import { SearchResults } from "@/features/map/components/search-results";

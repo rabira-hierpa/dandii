@@ -1,0 +1,64 @@
+name: Uptime
+
+on:
+  schedule:
+    # Every 30 minutes, off the hour to avoid GitHub's busiest slots.
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  check:
+    name: Check ${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [addis.dandii.app, dev.dandii.app]
+    # Overlapping runs must not both open an issue for the same site.
+    concurrency:
+      group: uptime-${{ matrix.site }}
+      cancel-in-progress: false
+    steps:
+      - name: Check the site and update its outage issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SITE: ${{ matrix.site }}
+        run: |
+          up=false
+          for attempt in 1 2 3; do
+            code=$(curl --silent --show-error --output /dev/null --max-time 20 \
+              --write-out '%{http_code}' "https://$SITE") || true
+            echo "Attempt $attempt: https://$SITE answered $code"
+            if [ "$code" = "200" ]; then
+              up=true
+              break
+            fi
+            sleep 10
+          done
+
+          title="Outage: $SITE"
+          issue=$(gh api "repos/$GH_REPO/issues?labels=outage&state=open&per_page=100" \
+            --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          if [ "$up" = "true" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --comment "https://$SITE answers 200 again. Run: $run_url"
+            fi
+            exit 0
+          fi
+
+          # curl reports 000 when it got no HTTP response at all.
+          message="https://$SITE is down (HTTP status: $code). Run: $run_url"
+          echo "::warning::$message"
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body "$message"
+          else
+            gh label create outage --color B60205 --description "A deployed site is down" --force
+            gh issue create --title "$title" --label outage --body "$message"
+          fi

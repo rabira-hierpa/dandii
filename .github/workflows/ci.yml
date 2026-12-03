@@ -6,10 +6,17 @@ on:
   pull_request:
     branches: [main, dev]
 
+# Cancellation is per test job, not workflow-wide, so a newer push cancels
+# older checks (whose deploys then never start, via `needs`) but never
+# interrupts a deploy already running.
 jobs:
   check:
     name: Typecheck · Lint · Unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: ci-check-${{ github.ref }}
+      cancel-in-progress: true
     defaults:
       run:
         working-directory: web
@@ -33,6 +40,10 @@ jobs:
   feed-validator:
     name: GTFS feed validator gate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: ci-feed-validator-${{ github.ref }}
+      cancel-in-progress: true
     services:
       postgres:
         image: postgis/postgis:16-3.4
@@ -119,11 +130,13 @@ jobs:
     needs: [check, feed-validator]
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: development
       url: https://dev.dandii.app
     steps:
       - name: Trigger Coolify deployment
+        id: deploy
         env:
           COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -141,12 +154,32 @@ jobs:
           curl --fail --silent --show-error \
             -X GET "$COOLIFY_URL/api/v1/deploy?uuid=$RESOURCE_UUID&force=false" \
             -H "Authorization: Bearer $COOLIFY_TOKEN"
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the site to answer 200
+        if: steps.deploy.outputs.triggered == 'true'
+        env:
+          SITE_URL: https://dev.dandii.app
+        run: |
+          SECONDS=0
+          while [ "$SECONDS" -lt 300 ]; do
+            code=$(curl --silent --show-error --output /dev/null --max-time 10 \
+              --write-out '%{http_code}' "$SITE_URL") || true
+            echo "$SITE_URL answered $code after ${SECONDS}s"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SITE_URL did not answer 200 within 5 minutes of the deploy."
+          exit 1
 
   deploy-production:
     name: Deploy → addis.dandii.app
     needs: [check, feed-validator]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     # Add a required reviewer to this environment in GitHub settings to turn
     # production into a one-click approval instead of a straight-through
     # deploy. Nothing here changes if you do — the job simply waits.
@@ -155,6 +188,7 @@ jobs:
       url: https://addis.dandii.app
     steps:
       - name: Trigger Coolify deployment
+        id: deploy
         env:
           COOLIFY_URL: ${{ secrets.COOLIFY_URL }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
@@ -172,3 +206,22 @@ jobs:
           curl --fail --silent --show-error \
             -X GET "$COOLIFY_URL/api/v1/deploy?uuid=$RESOURCE_UUID&force=false" \
             -H "Authorization: Bearer $COOLIFY_TOKEN"
+          echo "triggered=true" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the site to answer 200
+        if: steps.deploy.outputs.triggered == 'true'
+        env:
+          SITE_URL: https://addis.dandii.app
+        run: |
+          SECONDS=0
+          while [ "$SECONDS" -lt 300 ]; do
+            code=$(curl --silent --show-error --output /dev/null --max-time 10 \
+              --write-out '%{http_code}' "$SITE_URL") || true
+            echo "$SITE_URL answered $code after ${SECONDS}s"
+            if [ "$code" = "200" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::$SITE_URL did not answer 200 within 5 minutes of the deploy."
+          exit 1

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown } from "@untitledui/icons";
-import { RouteChip } from "@/components/console/route-chip";
+import { RouteChip } from "@/components/route-chip";
 import type { SubmissionItem } from "@/lib/account";
 import type { OperatorCode } from "@/lib/operators";
 import { cx } from "@/utils/cx";

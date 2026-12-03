@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { FareHistory } from "@/components/console/fare-history";
+import { FareHistory } from "@/features/console/components/fare-history";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
 import { Plus, Trash01 } from "@untitledui/icons";
 import { fareSchema, type FareInput } from "@/actions/fare-schema";
 import { updateFare } from "@/actions/fares";
-import { RouteChip } from "@/components/console/route-chip";
+import { RouteChip } from "@/components/route-chip";
 import type { OperatorCode } from "@/lib/operators";
 import { cx } from "@/utils/cx";
 

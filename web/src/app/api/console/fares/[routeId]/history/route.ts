@@ -1,7 +1,7 @@
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requirePermissionScope } from "@/lib/session";
-import type { FareHistoryEntry, FareSnapshot } from "@/types/fares";
+import type { FareHistoryEntry, FareSnapshot } from "@/features/console/types/fares";
 
 /** How many entries a route's history shows. Older ones stay in the table. */
 const LIMIT = 50;

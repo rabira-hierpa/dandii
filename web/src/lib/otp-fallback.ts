@@ -11,8 +11,8 @@
  * Results are normalized into the same operator-ranked shape the UI uses for
  * direct routes, so minibus-first ordering and the agency filter apply here too.
  */
-import { decodePolyline } from "@/components/map/polyline";
-import type { JourneyLeg, TransferJourney } from "@/components/map/types";
+import { decodePolyline } from "@/lib/polyline";
+import type { JourneyLeg, TransferJourney } from "@/types/map";
 import {
   itineraryTouchesSkippedStops,
   otpBannedRouteGtfsIds,

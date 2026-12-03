@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { ConsolePageHeader } from "@/components/console/page-header";
+import { ConsolePageHeader } from "@/features/console/components/page-header";
 import type { OperatorCode } from "@/lib/operators";
 import { OPERATOR_CODES } from "@/lib/operators";
 import { CONSOLE_ROLES } from "@/lib/permissions";

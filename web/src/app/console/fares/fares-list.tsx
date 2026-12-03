@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { bulkSetFare } from "@/actions/fares";
-import { useConsoleFilters } from "@/stores/console-filters-store";
+import { useConsoleFilters } from "@/features/console/stores/console-filters-store";
 import { cx } from "@/utils/cx";
 import { FareRow, type FareRowData } from "./fare-row";
 

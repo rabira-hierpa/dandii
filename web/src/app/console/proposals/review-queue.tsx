@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle, MessageQuestionCircle, X } from "@untitledui/icons";
 import { reviewProposal } from "@/actions/fare-proposals";
-import { RouteChip } from "@/components/console/route-chip";
+import { RouteChip } from "@/components/route-chip";
 import { ga } from "@/lib/gtag";
 import type { OperatorCode } from "@/lib/operators";
 

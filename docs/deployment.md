@@ -51,6 +51,28 @@ what your instance shows, swap the `curl` for that URL.
 to that environment in GitHub settings and pushes to `main` will wait for your
 approval instead of going straight out. Nothing in the workflow changes.
 
+### Health check after a deploy
+
+After triggering Coolify, the deploy job polls the environment URL
+(`https://dev.dandii.app` or `https://addis.dandii.app`) for up to 5 minutes
+and fails unless it answers HTTP 200. The check is skipped when the deploy
+itself was skipped for missing secrets.
+
+Coolify deploys asynchronously, so a 200 can come from the previous container;
+the check proves the site is answering, not that the new version is live. If
+it fails, check the Coolify deploy log, then the domain section below.
+
+### Uptime checks
+
+`.github/workflows/uptime.yml` checks `addis.dandii.app` and `dev.dandii.app`
+every 30 minutes, with three attempts before calling a site down. It opens one
+issue per site titled `Outage: <domain>` with the `outage` label, comments on
+that issue while the site stays down, and closes it on recovery. Keep the title
+and label unchanged, since that is how the workflow finds the issue. It uses
+the built-in GitHub token, so there are no secrets to add. Scheduled runs start
+once the file is on `main`, and it can also be run manually from the Actions
+tab.
+
 ## DNS and domains
 
 DNS lives at Hostinger; the app runs on the VPS behind Coolify's Traefik.
